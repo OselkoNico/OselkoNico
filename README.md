@@ -1,17 +1,48 @@
 # Hola, soy Osel Nicolás 👋
 
-Desarrollador web full-stack formado en JavaScript y TypeScript, buscando mi
-primera oportunidad en el sector. Actualmente trabajo como fontanero y estoy
-realizando una transición profesional hacia el desarrollo web. He completado una
-formación de 6 meses basada en la creación de proyectos prácticos y, actualmente,
-continúo formándome de manera autodidacta mediante el desarrollo de proyectos
-propios, con el objetivo de seguir mejorando mis conocimientos, adquirir
-experiencia práctica y avanzar constantemente como desarrollador.
+Desarrollador full stack junior en JavaScript y TypeScript, con un fuerte interés
+por la inteligencia artificial aplicada al desarrollo. Después de once años como
+fontanero hice la transición al desarrollo web: terminé el curso Full Stack
+Developer de Deusto Formación (750 horas) y desde octubre de 2026 estoy de
+prácticas como desarrollador full stack en **Ddreamers**.
 
 Del oficio me traigo lo que creo que importa aquí: diagnosticar antes de tocar,
 trabajar con método y no dar algo por terminado hasta que funciona de verdad.
 
+## Ahora mismo
+
+- 💼 **Prácticas en Ddreamers.** Desarrollo y mantenimiento de USA-LO, una web
+  internacional con productos, moneda e idioma adaptados a cada país. Trabajo
+  por tickets en Jira dentro de un equipo, con revisión de código y seguimiento
+  de un tutor, detectando y corrigiendo incidencias junto al resto del equipo.
+- 🤖 **IA en el día a día.** Uso Claude Code para desarrollar, depurar y
+  documentar, y he creado skills propias que automatizan la documentación de
+  tickets, pull requests y commits, sin dejar de revisar yo el código.
+- ☕ **Aprendiendo Java.** Estoy con los fundamentos del lenguaje: sintaxis,
+  programación orientada a objetos y colecciones.
+- 🛠️ **Construyendo mi portfolio** con React y TypeScript (más abajo).
+
 ## Proyectos destacados
+
+### Portfolio · React + TypeScript + Vercel
+
+[Repositorio](https://github.com/OselkoNico/Portfolio) · en construcción
+
+Mi web personal, con las páginas de inicio, proyectos, aptitudes y sobre mí. La
+estoy construyendo con Claude Code, siguiendo una guía de arquitectura propia
+(`AGENTS.md`) que fija las capas, los tamaños y lo que la IA puede y no puede
+hacer sin mi aprobación.
+
+- Arquitectura en capas: páginas que componen secciones, secciones que leen el
+  contenido tipado de `data/` y primitivas de UI que no conocen el dominio.
+  Añadir un proyecto es añadir una entrada de datos, no tocar componentes.
+- Formulario de contacto con envío real a través de una función serverless de
+  Vercel y Resend, sin exponer la clave en el navegador. La misma función de
+  validación se usa en el cliente y en el servidor.
+- React 19 con el React Compiler, React Router 7, Tailwind CSS 4 y diseño
+  responsive con menú móvil.
+
+`React 19 · TypeScript · Vite · Tailwind CSS 4 · React Router 7 · Vercel · Resend · oxlint`
 
 ### Gestión de proveedores · Angular + Node.js + MySQL
 
@@ -96,28 +127,33 @@ por SKU. Proyecto centrado en hacer bien la capa de servidor.
 
 ## Con qué trabajo
 
-**Lenguajes** JavaScript (ES6+) · TypeScript · HTML5 · CSS3
+**Lenguajes** JavaScript (ES6+) · TypeScript · HTML5 · CSS3 · Java (aprendiendo)
 
 **Frontend** Angular 21 (standalone components, signals, Reactive Forms, Router
 con guards, HttpClient con interceptores) · React 19 (hooks propios, componentes
-controlados) · RxJS · Vite · Axios · consumo de APIs REST con manejo de estados
-de carga y error
+controlados) · RxJS · Tailwind CSS · Vite · Axios · consumo de APIs REST con
+manejo de estados de carga y error
 
 **Backend** Node.js con ES Modules · Express 5 · diseño de APIs REST ·
 autenticación con JWT y hashing con bcrypt · validación de datos de entrada ·
-códigos de estado HTTP · middlewares de error · CORS
+códigos de estado HTTP · middlewares de error · CORS · funciones serverless en
+Vercel
 
 **Bases de datos** MySQL · MongoDB · Mongoose
 
 **Testing** Vitest · Supertest (integración de API) · React Testing Library ·
 jsdom
 
+**IA aplicada al desarrollo** Claude Code · agentes · skills propias · prompt
+engineering
+
 **Herramientas** Git y GitHub (ramas por funcionalidad, pull requests, GitHub
-Actions) · npm · Angular CLI · ESLint/Oxlint · Prettier · nodemon · dotenv
+Actions) · Jira · npm · Angular CLI · ESLint/Oxlint · Prettier · nodemon · dotenv
 
 ## Formación
 
-**Desarrollo Web Full Stack — Deusto Formación · 750 horas (online)**
+**Curso Superior Full Stack Developer — Deusto Formación · 750 horas (online) ·
+febrero–septiembre 2026**
 
 | Área | Contenidos |
 | --- | --- |
@@ -135,8 +171,8 @@ Actions) · npm · Angular CLI · ESLint/Oxlint · Prettier · nodemon · dotenv
 Los tres proyectos de arriba son los que he llevado más lejos por mi cuenta, más
 allá de los ejercicios del temario.
 
-Sigo formándome: despliegue y configuración por entornos, bases de datos
-relacionales y lectura de código ajeno son ahora mismo mis tres focos.
+Sigo formándome: ahora mismo con los fundamentos de Java y con todo lo que
+aprendo en las prácticas trabajando en equipo sobre un proyecto real.
 
 ## Cómo trabajo
 
@@ -156,8 +192,8 @@ los de un alumno:
 
 ## Contacto
 
-Estoy buscando activamente mi primer puesto como desarrollador, en remoto o
-presencial, y disponible para incorporación inmediata.
+Estoy abierto a oportunidades como desarrollador full stack, sobre todo en
+equipos que trabajen con IA.
 
 - **LinkedIn:** [osel-f-nicolás-benitez](https://www.linkedin.com/in/osel-f-nicolas-benitez/)
 - **Correo:** [oselfrancisco.nb@gmail.com](mailto:oselfrancisco.nb@gmail.com)

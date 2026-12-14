@@ -1,5 +1,7 @@
 # Hola, soy Osel Nicolás 👋
 
+**Español** · [English](README.en.md)
+
 Desarrollador full stack junior en JavaScript y TypeScript, con un fuerte interés
 por la inteligencia artificial aplicada al desarrollo. Después de once años como
 fontanero hice la transición al desarrollo web: terminé el curso Full Stack

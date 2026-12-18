@@ -13,9 +13,9 @@ trabajar con método y no dar algo por terminado hasta que funciona de verdad.
 
 ## Ahora mismo
 
-- 🍎 **Construyendo Chalkteacher**, mi proyecto principal: una app de escritorio
-  que orquesta agentes de IA de programación como si fueran una clase (más
-  abajo).
+- 🍎 **Chalkteacher**, mi proyecto principal, ya tiene terminada su versión 1.0:
+  una app para Mac que dirige agentes de IA de programación como si fueran una
+  clase (más abajo).
 - 💼 **Prácticas en Ddreamers.** Desarrollo y mantenimiento de USA-LO, una web
   internacional con productos, moneda e idioma adaptados a cada país. Trabajo
   por tickets en Jira dentro de un equipo, con revisión de código y seguimiento
@@ -31,45 +31,61 @@ trabajar con método y no dar algo por terminado hasta que funciona de verdad.
 
 ### Chalkteacher · Electron + React + TypeScript + SQLite
 
-[Repositorio](https://github.com/OselkoNico/chalkteacher-orchestrator) · en desarrollo activo
+[Repositorio](https://github.com/OselkoNico/chalkteacher-orchestrator) · versión 1.0 terminada
 
-Un orquestador de escritorio para agentes de IA de programación, construido
-sobre la metáfora de un aula. El **profesor** (el orquestador) planifica las
-tareas conmigo en un chat; los **alumnos** son los CLI oficiales de Claude Code
-y Codex, que trabajan en mi ordenador con mi propia suscripción; y la
-**pizarra** reparte las tareas, con una sección por IA. Nació de usar varios
+Una app de escritorio para Mac que dirige a Claude Code y Codex como si fueran
+una clase. El **profesor** planifica las tareas conmigo en un chat; los
+**alumnos**, que son los CLI oficiales con mi propia suscripción, las hacen en
+paralelo; y nada llega a mi código hasta que yo lo apruebo. Nació de usar varios
 agentes a la vez y querer controlarlos de verdad: qué hacen, cuánto gastan y
 qué pueden tocar sin pedirme permiso.
 
+https://github.com/user-attachments/assets/07660b93-f78f-4193-812f-81e7b0667ab6
+
 ![El aula de Chalkteacher, con el chat del profesor](https://raw.githubusercontent.com/OselkoNico/chalkteacher-orchestrator/main/docs/capturas/aula.webp)
+
+**Qué hace**
+
+- **Planificar.** Un profesor por proyecto, una pizarra con prioridades y
+  dependencias, baúl de ideas, tareas programadas y automatizaciones.
+- **Trabajar.** Alumnos en paralelo que se pueden ver en vivo, con tres niveles
+  de permisos y la opción de que propongan un plan antes de empezar.
+- **Revisar.** El diff, las pruebas que se han ejecutado de verdad, comentarios
+  en líneas, una segunda opinión de la otra IA y puntos de control para volver a
+  una entrega anterior. Fusionar, publicar y abrir la PR van paso a paso, cada
+  cosa con su confirmación.
+- **Sin salir de la app.** Navegador integrado para señalar algo y pedir el
+  cambio, editor, terminal y dictado por voz con Whisper local. La interfaz está
+  en castellano e inglés.
+
+**Cómo está hecha**
 
 - **El reparto lo hace el código, no un modelo.** El motor es una función pura
   `reducer(estado, acción)`: decide quién coge cada tarea, cuál espera a otra y
-  cuáles se bloquean por tocar la misma zona del proyecto. Esperar no cuesta
+  cuáles se turnan por tocar la misma zona del proyecto. Esperar no cuesta
   llamadas ni tokens.
-- **Cada tarea, en su propio worktree** de git, en su rama. Mi copia de trabajo
-  no se toca y dos alumnos nunca se pisan. Al terminar, la tarea pasa a
-  revisión con el diff real y los tokens gastados; si la apruebo, se hace el
-  commit en su rama y la fusión la decido yo.
-- **Permisos que nada se salta.** Una lista negra con reglas fijas (`sudo`,
-  `git push`, secretos, escribir fuera de su carpeta…) que mira también dentro
-  de `&&`, `$(…)` o los scripts de `package.json`. Lo que necesita permiso
-  (instalar, red, levantar un servidor) se aprueba o deniega desde la app, sin
-  llenar el chat del profesor. En Claude Code lo aplica un hook `PreToolUse`;
-  en Codex, su sandbox y un vigilante que corta el CLI al instante.
-- **Consumo y límites por IA siempre a la vista**, leídos de lo que cada CLI ya
-  guarda en el equipo, sin llamar a ningún modelo. Sin datos, dice «sin datos»
-  y nunca se inventa un número.
-- **Ahorro de tokens por diseño.** Preguntas como «¿cómo va?» o «aprueba T1» las
-  responde código sin modelo, el profesor conserva su sesión entre mensajes y
-  solo recibe un resumen corto de cada tarea, nunca el log completo del alumno.
+- **Cada tarea, en su propio worktree** de git y en su rama, para que dos
+  alumnos nunca se pisen. Aprobar y fusionar son pasos distintos, y la fusión la
+  decido yo.
+- **Permisos con reglas fijas.** Lo peligroso (`sudo`, `git push`, secretos,
+  escribir fuera de su carpeta…) está siempre bloqueado, también dentro de `&&`,
+  `$(…)` o los scripts de `package.json`. En Claude Code lo aplica un hook
+  `PreToolUse`; en Codex, su sandbox y un vigilante que corta el CLI.
+- **Consumo y límites por IA a la vista**, leídos de lo que cada CLI ya guarda
+  en el equipo, sin llamar a ningún modelo. Si no hay datos, lo dice y no se
+  inventa un número.
 - **Seguridad en la ventana y en el puente.** Sandbox, aislamiento de contexto,
   CSP estricta, IPC con una lista cerrada de canales validados con Zod y fuses
   de Electron que desactivan `RunAsNode` y el inspector.
-- **Probado sin gastar tokens.** Tests de Vitest para el motor y el proceso
-  principal, y de Playwright para la interfaz, con CLI y puente falsos que solo
-  existen en los tests. GitHub Actions pasa tipos, lint, formato, `npm audit` y
-  ambas suites en cada pull request.
+- **Probada sin gastar tokens.** Vitest para el motor y el proceso principal, y
+  Playwright para la interfaz y la app empaquetada, con agentes de mentira.
+  GitHub Actions pasa tipos, lint, formato, `npm audit` y las pruebas unitarias
+  y de interfaz en cada pull request.
+
+**Instalación y licencia.** Se instala como una app normal del Mac, con un
+`.dmg` que se genera desde el repositorio; el README explica cómo. Usarla es
+gratis, también en el trabajo. El código es público para leerlo, no para
+reutilizarlo: todos los derechos reservados.
 
 `Electron · React 19 · TypeScript estricto · Vite · SQLite · Zod · CodeMirror 6 · Vitest · Playwright · GitHub Actions · Claude Code · Codex`
 
@@ -241,8 +257,9 @@ los de un alumno:
 - Tests antes de dar algo por cerrado, incluidos casos de regresión de los
   errores que ya he cometido una vez.
 - README en cada proyecto, con instalación, endpoints y las decisiones de diseño
-  que no se deducen del código. En Chalkteacher, además, una hoja de ruta
-  pública y las decisiones de arquitectura apuntadas en `docs/adr/`.
+  que no se deducen del código. En Chalkteacher, además, lo que
+  está previsto para más adelante y las decisiones de arquitectura apuntadas
+  en `docs/adr/`.
 
 ## Contacto
 

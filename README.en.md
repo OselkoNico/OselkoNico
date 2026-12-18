@@ -14,8 +14,8 @@ works.
 
 ## Right now
 
-- 🍎 **Building Chalkteacher**, my main project: a desktop app that
-  orchestrates AI coding agents as if they were a classroom (see below).
+- 🍎 **Chalkteacher**, my main project, has its version 1.0 finished: a Mac app
+  that runs AI coding agents as if they were a class (see below).
 - 💼 **Internship at Ddreamers.** Developing and maintaining USA-LO, an
   international website with products, currency and language adapted to each
   country. I work on Jira tickets as part of a team, with code review and a
@@ -32,47 +32,60 @@ works.
 
 ### Chalkteacher · Electron + React + TypeScript + SQLite
 
-[Repository](https://github.com/OselkoNico/chalkteacher-orchestrator) · in active development
+[Repository](https://github.com/OselkoNico/chalkteacher-orchestrator) · version 1.0 finished
 
-A desktop orchestrator for AI coding agents, built around the metaphor of a
-classroom. The **teacher** (the orchestrator) plans the tasks with me in a
-chat; the **students** are the official Claude Code and Codex CLIs, running on
-my computer with my own subscription; and the **chalkboard** hands out the
-tasks, with one section per AI. It was born from using several agents at once
-and wanting real control over them: what they do, how much they spend and
+A Mac desktop app that runs Claude Code and Codex as if they were a class. The
+**teacher** plans the tasks with me in a chat; the **students**, which are the
+official CLIs running on my own subscription, do them in parallel; and nothing
+reaches my code until I approve it. It was born from using several agents at
+once and wanting real control over them: what they do, how much they spend and
 what they can touch without asking me.
+
+https://github.com/user-attachments/assets/abb01a61-755c-46df-8e3c-97c52e261ea1
 
 ![The Chalkteacher classroom, with the teacher's chat](https://raw.githubusercontent.com/OselkoNico/chalkteacher-orchestrator/main/docs/capturas/aula.webp)
 
+**What it does**
+
+- **Plan.** A teacher for each project, a blackboard with priorities and
+  dependencies, an idea chest, scheduled tasks and automations.
+- **Work.** Students in parallel that I can watch live, with three permission
+  levels and the option of having them propose a plan before they start.
+- **Review.** The diff, the tests that were really run, comments on lines, a
+  second opinion from the other AI and checkpoints to go back to an earlier
+  delivery. Merging, publishing and opening the PR go step by step, each with
+  its own confirmation.
+- **Without leaving the app.** A built-in browser to point at something and ask
+  for the change, an editor, a terminal and voice dictation with local Whisper.
+  The interface comes in English and Spanish.
+
+**How it's built**
+
 - **Code assigns the work, not a model.** The engine is a pure
   `reducer(state, action)` function: it decides who picks up each task, which
-  one waits for another and which are blocked because they touch the same area
-  of the project. Waiting costs no calls and no tokens.
-- **Every task in its own git worktree**, on its own branch. My working copy is
-  never touched and two students never step on each other. When a task is
-  finished it goes to review with the real diff and the tokens spent; if I
-  approve it, the commit is made on its branch and I decide on the merge.
-- **Permissions nothing can bypass.** A blocklist of fixed rules (`sudo`,
-  `git push`, secrets, writing outside its folder…) that also looks inside
-  `&&`, `$(…)` and `package.json` scripts. Anything that needs permission
-  (installing, network, starting a server) is approved or denied from the app,
-  without flooding the teacher's chat. In Claude Code it's enforced by a
-  `PreToolUse` hook; in Codex, by its sandbox plus a watcher that kills the CLI
-  instantly.
-- **Usage and limits per AI always in view**, read from what each CLI already
-  stores on the machine, without calling any model. With no data, it says
-  "no data" and never makes up a number.
-- **Token savings by design.** Questions like "how's it going?" or "approve T1"
-  are answered by code without a model, the teacher keeps its session between
-  messages and only gets a short summary of each task, never the student's full
-  log.
+  one waits for another and which take turns because they touch the same area of
+  the project. Waiting costs no calls and no tokens.
+- **Every task in its own git worktree**, on its own branch, so two students
+  never step on each other. Approving and merging are separate steps, and the
+  merge is my decision.
+- **Permissions with fixed rules.** Dangerous actions (`sudo`, `git push`,
+  secrets, writing outside its folder…) are always blocked, also inside `&&`,
+  `$(…)` and `package.json` scripts. In Claude Code it's enforced by a
+  `PreToolUse` hook; in Codex, by its sandbox plus a watcher that kills the CLI.
+- **Usage and limits per AI in view**, read from what each CLI already stores
+  on the machine, without calling any model. With no data, it says so and
+  doesn't make up a number.
 - **Security in the window and in the bridge.** Sandbox, context isolation,
   strict CSP, IPC with a closed list of channels validated with Zod, and
   Electron fuses that disable `RunAsNode` and the inspector.
-- **Tested without spending tokens.** Vitest tests for the engine and the main
-  process, and Playwright for the UI, with fake CLIs and a fake bridge that
-  only exist in the tests. GitHub Actions runs type checks, lint, formatting,
-  `npm audit` and both suites on every pull request.
+- **Tested without spending tokens.** Vitest for the engine and the main
+  process, and Playwright for the interface and the packaged app, with fake
+  agents. GitHub Actions runs type checks, lint, formatting, `npm audit` and the
+  unit and interface tests on every pull request.
+
+**Install and license.** It installs like a normal Mac app, from a `.dmg` built
+from the repository; the README explains how. It's free to use, including for
+work. The source code is public to be read, not reused: all rights reserved.
 
 `Electron · React 19 · Strict TypeScript · Vite · SQLite · Zod · CodeMirror 6 · Vitest · Playwright · GitHub Actions · Claude Code · Codex`
 
@@ -237,8 +250,8 @@ I'm working towards repositories that read like a team's, not a student's:
 - Tests before closing anything, including regression cases for mistakes I've
   already made once.
 - A README in every project, with setup, endpoints and the design decisions
-  that can't be inferred from the code. In Chalkteacher, also a public roadmap
-  and architecture decisions recorded in `docs/adr/`.
+  that can't be inferred from the code. In Chalkteacher, also what's
+  planned for later and the architecture decisions recorded in `docs/adr/`.
 
 ## Contact
 

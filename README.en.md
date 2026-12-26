@@ -14,8 +14,9 @@ works.
 
 ## Right now
 
-- 🍎 **Chalkteacher**, my main project, has its version 1.0 finished: a Mac app
-  that runs AI coding agents as if they were a class (see below).
+- 🍎 **Chalkteacher**, my main project, is on version 1.0.1, ready to download
+  and install: a Mac app that runs AI coding agents as if they were a class
+  (see below).
 - 💼 **Internship at Ddreamers.** Developing and maintaining USA-LO, an
   international website with products, currency and language adapted to each
   country. I work on Jira tickets as part of a team, with code review and a
@@ -32,7 +33,7 @@ works.
 
 ### Chalkteacher · Electron + React + TypeScript + SQLite
 
-[Repository](https://github.com/OselkoNico/chalkteacher-orchestrator) · version 1.0 finished
+[Repository](https://github.com/OselkoNico/chalkteacher-orchestrator) · version 1.0.1 · [Download](https://github.com/OselkoNico/chalkteacher-orchestrator/releases/latest)
 
 A Mac desktop app that runs Claude Code and Codex as if they were a class. The
 **teacher** plans the tasks with me in a chat; the **students**, which are the
@@ -83,9 +84,9 @@ https://github.com/user-attachments/assets/abb01a61-755c-46df-8e3c-97c52e261ea1
   agents. GitHub Actions runs type checks, lint, formatting, `npm audit` and the
   unit and interface tests on every pull request.
 
-**Install and license.** It installs like a normal Mac app, from a `.dmg` built
-from the repository; the README explains how. It's free to use, including for
-work. The source code is public to be read, not reused: all rights reserved.
+**Install and license.** It installs like a normal Mac app: the `.dmg` for Macs
+with Apple silicon is in the [latest release](https://github.com/OselkoNico/chalkteacher-orchestrator/releases/latest). It's free and open
+source, under the MIT License.
 
 `Electron · React 19 · Strict TypeScript · Vite · SQLite · Zod · CodeMirror 6 · Vitest · Playwright · GitHub Actions · Claude Code · Codex`
 

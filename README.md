@@ -13,9 +13,9 @@ trabajar con método y no dar algo por terminado hasta que funciona de verdad.
 
 ## Ahora mismo
 
-- 🍎 **Chalkteacher**, mi proyecto principal, ya tiene terminada su versión 1.0:
-  una app para Mac que dirige agentes de IA de programación como si fueran una
-  clase (más abajo).
+- 🍎 **Chalkteacher**, mi proyecto principal, va por la versión 1.0.1, que se
+  descarga ya lista para instalar: una app para Mac que dirige agentes de IA de
+  programación como si fueran una clase (más abajo).
 - 💼 **Prácticas en Ddreamers.** Desarrollo y mantenimiento de USA-LO, una web
   internacional con productos, moneda e idioma adaptados a cada país. Trabajo
   por tickets en Jira dentro de un equipo, con revisión de código y seguimiento
@@ -31,7 +31,7 @@ trabajar con método y no dar algo por terminado hasta que funciona de verdad.
 
 ### Chalkteacher · Electron + React + TypeScript + SQLite
 
-[Repositorio](https://github.com/OselkoNico/chalkteacher-orchestrator) · versión 1.0 terminada
+[Repositorio](https://github.com/OselkoNico/chalkteacher-orchestrator) · versión 1.0.1 · [Descargar](https://github.com/OselkoNico/chalkteacher-orchestrator/releases/latest)
 
 Una app de escritorio para Mac que dirige a Claude Code y Codex como si fueran
 una clase. El **profesor** planifica las tareas conmigo en un chat; los
@@ -82,10 +82,9 @@ https://github.com/user-attachments/assets/07660b93-f78f-4193-812f-81e7b0667ab6
   GitHub Actions pasa tipos, lint, formato, `npm audit` y las pruebas unitarias
   y de interfaz en cada pull request.
 
-**Instalación y licencia.** Se instala como una app normal del Mac, con un
-`.dmg` que se genera desde el repositorio; el README explica cómo. Usarla es
-gratis, también en el trabajo. El código es público para leerlo, no para
-reutilizarlo: todos los derechos reservados.
+**Instalación y licencia.** Se instala como una app normal del Mac: el `.dmg`
+para los Mac con Apple silicon está en la [última versión publicada](https://github.com/OselkoNico/chalkteacher-orchestrator/releases/latest).
+Es gratis y de código abierto, con licencia MIT.
 
 `Electron · React 19 · TypeScript estricto · Vite · SQLite · Zod · CodeMirror 6 · Vitest · Playwright · GitHub Actions · Claude Code · Codex`
 
